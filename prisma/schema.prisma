@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Imovel {
+  id          String   @id
+  descricao   String
+  data_compra DateTime
+  endereco    String
+
+  created_at DateTime
+  updated_at DateTime
+
+  comodos Comodo[]
+}
+
+model Comodo {
+  id        String @id
+  nome      String
+  imovel_id String
+
+  created_at DateTime
+  updated_at DateTime
+
+  imovel    Imovel @relation(fields: [imovel_id], references: [id], onDelete: Cascade)
+}
