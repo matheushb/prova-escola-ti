@@ -1,7 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { ImovelRepository } from './imovel.repository';
 import { PrismaService } from 'src/common/db/prisma/prisma.service';
-import { IMOVEL_MAPPER, ImovelPrismaMapper } from '../mapper/imovel-prisma.mapper';
+import {
+  IMOVEL_MAPPER,
+  ImovelPrismaMapper,
+} from '../mapper/imovel-prisma.mapper';
 import { Imovel } from '../entity/imovel.entity';
 import { Prisma } from 'generated/prisma';
 
@@ -36,10 +39,11 @@ export class ImovelPrismaRepository implements ImovelRepository {
 
     const createdImovel = await this.prismaService.imovel.update({
       data: updateProps,
+      select: IMOVEL_SELECT_FIELDS,
       where: { id },
     });
 
-    return this.imovelPrismaMapper.mapToEntity(createdImovel);
+    return this.imovelPrismaMapper.mapToEntityWithRelations(createdImovel);
   }
 
   async find(): Promise<Imovel[]> {
@@ -47,15 +51,20 @@ export class ImovelPrismaRepository implements ImovelRepository {
       select: IMOVEL_SELECT_FIELDS,
     });
 
-    return imoveis.map((imovel) => this.imovelPrismaMapper.mapToEntityWithRelations(imovel));
+    return imoveis.map((imovel) =>
+      this.imovelPrismaMapper.mapToEntityWithRelations(imovel),
+    );
   }
 
   async findOne(id: string): Promise<Imovel | null> {
-    const imovel = await this.prismaService.imovel.findFirst({ where: { id } });
+    const imovel = await this.prismaService.imovel.findFirst({
+      where: { id },
+      select: IMOVEL_SELECT_FIELDS,
+    });
 
     if (!imovel) return null;
 
-    return this.imovelPrismaMapper.mapToEntity(imovel);
+    return this.imovelPrismaMapper.mapToEntityWithRelations(imovel);
   }
 
   async delete(id: string): Promise<void> {
