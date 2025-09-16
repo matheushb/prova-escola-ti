@@ -1,8 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { ImovelMapper } from './imovel-mapper';
-import { Imovel as PrismaImovel, Comodo as PrismaComodo } from 'generated/prisma';
+import {
+  Imovel as PrismaImovel,
+  Comodo as PrismaComodo,
+} from 'generated/prisma';
 import { Imovel, ImovelWithRelations } from '../entity/imovel.entity';
-import { COMODO_MAPPER, ComodoPrismaMapper } from 'src/modules/comodo/mapper/comodo-prisma.mapper';
+import {
+  COMODO_MAPPER,
+  ComodoPrismaMapper,
+} from 'src/modules/comodo/mapper/comodo-prisma.mapper';
 
 type PrismaImovelWithComodos = PrismaImovel & {
   comodos: PrismaComodo[];
@@ -16,7 +22,9 @@ export class ImovelPrismaMapper implements ImovelMapper<PrismaImovel> {
     private readonly comodoMapper: ComodoPrismaMapper,
   ) {}
 
-  mapToEntityWithRelations(external: PrismaImovelWithComodos): ImovelWithRelations {
+  mapToEntityWithRelations(
+    external: PrismaImovelWithComodos,
+  ): ImovelWithRelations {
     return new ImovelWithRelations({
       id: external.id,
       data_compra: external.data_compra,
@@ -24,7 +32,9 @@ export class ImovelPrismaMapper implements ImovelMapper<PrismaImovel> {
       endereco: external.endereco,
       created_at: external.created_at,
       updated_at: external.updated_at,
-      comodos: external.comodos.length ? external.comodos.map((c) => this.comodoMapper.mapToEntity(c)) : [],
+      comodos: external.comodos.length
+        ? external.comodos.map((c) => this.comodoMapper.mapToEntity(c))
+        : [],
     });
   }
 

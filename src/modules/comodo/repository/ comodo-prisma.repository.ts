@@ -1,7 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { ComodoRepository } from './comodo.repository';
 import { PrismaService } from 'src/common/db/prisma/prisma.service';
-import { COMODO_MAPPER, ComodoPrismaMapper } from '../mapper/comodo-prisma.mapper';
+import {
+  COMODO_MAPPER,
+  ComodoPrismaMapper,
+} from '../mapper/comodo-prisma.mapper';
 import { Comodo } from '../entity/comodo.entity';
 
 @Injectable()
